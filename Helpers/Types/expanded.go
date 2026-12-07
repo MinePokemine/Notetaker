@@ -2,8 +2,9 @@ package t
 
 type (
 	NoteEx struct {
-		Project ProjectEx
-		NID     int
+		UID int
+		PID int
+		NID int
 
 		Data   string
 		Source string
@@ -11,8 +12,9 @@ type (
 	}
 
 	TagEx struct {
-		Project ProjectEx
-		TID     int
+		UID int
+		PID int
+		TID int
 
 		Name     string
 		Children []TagEx

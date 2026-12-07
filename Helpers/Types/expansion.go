@@ -3,8 +3,9 @@ package t
 // Notes
 func (n Note) Expand() NoteEx {
 	return NoteEx{
-		Project: n.Project().Expand(),
-		NID:     n.NID,
+		UID: n.UID,
+		PID: n.PID,
+		NID: n.NID,
 
 		Data:   n.Data,
 		Source: n.Source,
@@ -35,8 +36,9 @@ func ExpandNotes(ns []*Note) []NoteEx {
 // Tags
 func (t Tag) Expand() TagEx {
 	return TagEx{
-		Project: t.Project().Expand(),
-		TID:     t.TID,
+		UID: t.UID,
+		PID: t.PID,
+		TID: t.TID,
 
 		Name:     t.Name,
 		Children: ExpandTRs(t.Children),
