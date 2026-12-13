@@ -11,7 +11,8 @@ import (
 func Load() []*t.User {
 	jsonned, err := os.ReadFile(SAVEPATH)
 	if err != nil {
-		//panic("Error loading save file: " + err.Error())
+		log.Println("Could not find save file: " + err.Error())
+		log.Println("Creating a new save file")
 		return make([]*t.User, 0)
 	}
 
