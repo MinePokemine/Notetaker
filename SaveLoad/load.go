@@ -2,6 +2,7 @@ package saveload
 
 import (
 	"encoding/json"
+	"log"
 	"os"
 
 	t "github.com/MinePokemine/notetaker/Helpers/Types"
@@ -17,7 +18,9 @@ func Load() []*t.User {
 	users := make([]*t.User, 0)
 	err = json.Unmarshal(jsonned, &users)
 	if err != nil {
-		panic("Error reading save file json: " + err.Error())
+		log.Println("Error reading save file json: " + err.Error())
+		log.Println("Will override saved data unless closed within five seconds")
+		return make([]*t.User, 0)
 	}
 
 	return users
