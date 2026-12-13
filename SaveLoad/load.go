@@ -14,12 +14,11 @@ func Load() []*t.User {
 		return make([]*t.User, 0)
 	}
 
-	usersNP := make([]*t.User, 0)
-	users := &usersNP
-	err = json.Unmarshal(jsonned, users)
+	users := make([]*t.User, 0)
+	err = json.Unmarshal(jsonned, &users)
 	if err != nil {
 		panic("Error reading save file json: " + err.Error())
 	}
 
-	return *users
+	return users
 }

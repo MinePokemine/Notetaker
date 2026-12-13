@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"time"
 
 	handlers "github.com/MinePokemine/notetaker/Handlers"
 	handlers_account "github.com/MinePokemine/notetaker/Handlers/Account"
@@ -11,6 +12,8 @@ import (
 	t "github.com/MinePokemine/notetaker/Helpers/Types"
 	saveload "github.com/MinePokemine/notetaker/SaveLoad"
 )
+
+var SAVETIME time.Duration = time.Second * 5
 
 func main() {
 	t.Users = saveload.Load()
@@ -48,6 +51,8 @@ func main() {
 
 	mux.HandleFunc("POST /api/projects/{pid}/newtag", handlers_notes.NewTag)
 	mux.HandleFunc("POST /api/projects/{pid}/newnote", handlers_notes.NewNote)
+
+	go saveload.RepeatSave(SAVETIME, &t.Users)
 
 	port := ":8080"
 
